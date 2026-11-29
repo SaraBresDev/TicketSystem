@@ -32,7 +32,7 @@ public class TicketService : ITicketService
 
         return ToDto(ticket);
     }
- 
+
     public async Task<TicketResponseDto> CreateAsync(CreateTicketDto dto)
     {
         var ticket = new Ticket
@@ -47,18 +47,46 @@ public class TicketService : ITicketService
         _context.Tickets.Add(ticket);
         await _context.SaveChangesAsync();
 
-     return ToDto(ticket);
+        return ToDto(ticket);
     }
-     private static TicketResponseDto ToDto(Ticket ticket) =>
-       new TicketResponseDto
-       {
-           Id = ticket.Id,
-           Title = ticket.Title,
-           Description = ticket.Description,
-           OpenedAt = ticket.OpenedAt,
-           Status = ticket.Status,
-           Priority = ticket.Priority
+    private static TicketResponseDto ToDto(Ticket ticket) =>
+      new TicketResponseDto
+      {
+          Id = ticket.Id,
+          Title = ticket.Title,
+          Description = ticket.Description,
+          OpenedAt = ticket.OpenedAt,
+          Status = ticket.Status,
+          Priority = ticket.Priority
 
-       };
+      };
+
+    public async Task<TicketResponseDto?> UpdateStatusAsync(int id, UpdateTicketStatusDto dto)
+    {
+        var ticket = await _context.Tickets.FindAsync(id);
+        if (ticket == null)
+        {
+            return null;
+        } 
+
+        ticket.Status = dto.Status;
+        await _context.SaveChangesAsync();
+        return ToDto(ticket);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var ticket = await _context.Tickets.FindAsync(id);
+        if (ticket == null)
+        {
+            return false;
+        }
+
+        _context.Tickets.Remove(ticket);
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
 
 }

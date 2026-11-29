@@ -30,4 +30,40 @@ Accept: application/json
 
 ### Get missing ticket (expect 404)
 GET {{baseUrls}}/api/tickets/999
+Accept: application/
+
+### 8. Create a ticket to delete later (expect 201, note the id)
+POST {{baseUrls}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "קריאה למחיקה",
+  "description": "קריאה זמנית לבדיקת מחיקה",
+  "priority": 0
+}
+
+### 9. Update status of ticket 1 to Closed (expect 200, status: 2)
+PATCH {{baseUrls}}/api/tickets/1/status
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+### 10. Update status of missing ticket (expect 404)
+PATCH {{baseUrls}}/api/tickets/999/status
+Content-Type: application/json
+
+{
+  "status": 1
+}
+
+### 11. Delete ticket 2 (expect 204)
+DELETE {{baseUrls}}/api/tickets/2
+
+### 12. Delete the same ticket again (expect 404)
+DELETE {{baseUrls}}/api/tickets/2
+
+### 13. Get all - verify: ticket 1 is Closed, ticket 2 is gone (expect 200)
+GET {{baseUrls}}/api/tickets
 Accept: application/json

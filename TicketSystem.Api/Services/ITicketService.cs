@@ -8,4 +8,7 @@ public interface ITicketService
     Task<TicketResponseDto?> GetByIdAsync(int id);
 
     Task<TicketResponseDto> CreateAsync(CreateTicketDto dto);
+
+    Task<TicketResponseDto?> UpdateStatusAsync(int id, UpdateTicketStatusDto dto);
+    Task<bool> DeleteAsync(int id);
 }

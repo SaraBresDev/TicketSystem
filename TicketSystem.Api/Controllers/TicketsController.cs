@@ -39,4 +39,30 @@ public class TicketsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = createdTicket.Id }, createdTicket);
     }
 
+    [HttpPatch("{id}/status")]
+    public async Task<ActionResult<TicketResponseDto>> UpdateStatus(int id, UpdateTicketStatusDto dto)
+    {
+        var updatedTicket = await _ticketService.UpdateStatusAsync(id, dto);
+
+        if (updatedTicket == null)
+        {
+            return NotFound();
+        }
+
+        return updatedTicket;
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _ticketService.DeleteAsync(id);
+
+        if (!deleted)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
+
 }
