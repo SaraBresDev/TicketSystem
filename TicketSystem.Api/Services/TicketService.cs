@@ -14,11 +14,21 @@ public class TicketService : ITicketService
         _context = context;
     }
 
-    public async Task<List<TicketResponseDto>> GetAllAsync()
+    public async Task<List<TicketResponseDto>> GetAllAsync(TicketStatus? status, TicketPriority? priority)
     {
-        return await _context.Tickets
-            .Select(x => ToDto(x))
-            .ToListAsync();
+        var query = _context.Tickets.AsQueryable();
+
+        if (status.HasValue)
+        {
+            query = query.Where(t => t.Status == status.Value);
+        }
+
+        if (priority.HasValue)
+        {
+            query = query.Where(t => t.Priority == priority.Value);
+        }
+
+        return await query.Select(x => ToDto(x)).ToListAsync();
     }
 
     public async Task<TicketResponseDto?> GetByIdAsync(int id)

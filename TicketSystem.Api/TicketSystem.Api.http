@@ -67,3 +67,14 @@ DELETE {{baseUrls}}/api/tickets/2
 ### 13. Get all - verify: ticket 1 is Closed, ticket 2 is gone (expect 200)
 GET {{baseUrls}}/api/tickets
 Accept: application/json
+### Filter by status (expect only ticket 1)
+GET {{baseUrls}}/api/tickets?status=Closed
+Accept: application/json
+
+### Filter by priority (expect only ticket 3)
+GET {{baseUrls}}/api/tickets?priority=Low
+Accept: application/json
+
+### Filter by both (expect empty list [])
+GET {{baseUrls}}/api/tickets?status=Closed&priority=Low
+Accept: application/json

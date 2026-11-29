@@ -1,6 +1,7 @@
 
 using TicketSystem.Api.DTOs;
 using TicketSystem.Api.Services;
+using TicketSystem.Api.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace TicketSystem.Api.Controllers;
@@ -15,8 +16,8 @@ public class TicketsController : ControllerBase
         _ticketService = ticketService;
 
     [HttpGet]
-    public async Task<List<TicketResponseDto>> GetAll() =>
-        await _ticketService.GetAllAsync();
+    public async Task<List<TicketResponseDto>> GetAll([FromQuery] TicketStatus? status, [FromQuery] TicketPriority? priority) =>
+        await _ticketService.GetAllAsync(status, priority);
 
     [HttpGet("{id}")]
     public async Task<ActionResult<TicketResponseDto>> GetById(int id)
