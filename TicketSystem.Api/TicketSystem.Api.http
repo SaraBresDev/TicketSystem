@@ -1,6 +1,33 @@
-@TicketSystem.Api_HostAddress = http://localhost:5186
+@baseUrls = http://localhost:5186
 
-GET {{TicketSystem.Api_HostAddress}}/weatherforecast/
+### Create a ticket (expect 201)
+POST {{baseUrls}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "המדפסת לא עובדת",
+  "description": "המדפסת בקומה 2 לא מגיבה",
+  "priority": 2
+}
+
+### Create with empty title (expect 400)
+POST {{baseUrls}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "תיאור",
+  "priority": 0
+}
+
+### Get all tickets (expect 200)
+GET {{baseUrls}}/api/tickets
 Accept: application/json
 
-###
+### Get ticket by id (expect 200)
+GET {{baseUrls}}/api/tickets/1
+Accept: application/json
+
+### Get missing ticket (expect 404)
+GET {{baseUrls}}/api/tickets/999
+Accept: application/json

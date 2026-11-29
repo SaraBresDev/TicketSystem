@@ -5,7 +5,6 @@ using TicketSystem.Api.Entities;
 
 namespace TicketSystem.Api.Services;
 
-
 public class TicketService : ITicketService
 {
     private readonly TicketSystemDbContext _context;
@@ -18,11 +17,39 @@ public class TicketService : ITicketService
     public async Task<List<TicketResponseDto>> GetAllAsync()
     {
         return await _context.Tickets
-            .Select(x => ItemToDTO(x))
+            .Select(x => ToDto(x))
             .ToListAsync();
     }
 
-    private static TicketResponseDto ItemToDTO(Ticket ticket) =>
+    public async Task<TicketResponseDto?> GetByIdAsync(int id)
+    {
+        var ticket = await _context.Tickets.FindAsync(id);
+
+        if (ticket == null)
+        {
+            return null;
+        }
+
+        return ToDto(ticket);
+    }
+ 
+    public async Task<TicketResponseDto> CreateAsync(CreateTicketDto dto)
+    {
+        var ticket = new Ticket
+        {
+            Title = dto.Title,
+            Description = dto.Description,
+            OpenedAt = DateTime.UtcNow,
+            Status = TicketStatus.Open,
+            Priority = dto.Priority
+        };
+
+        _context.Tickets.Add(ticket);
+        await _context.SaveChangesAsync();
+
+     return ToDto(ticket);
+    }
+     private static TicketResponseDto ToDto(Ticket ticket) =>
        new TicketResponseDto
        {
            Id = ticket.Id,
@@ -33,4 +60,5 @@ public class TicketService : ITicketService
            Priority = ticket.Priority
 
        };
+
 }
