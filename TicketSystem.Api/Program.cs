@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using TicketSystem.Api.Data;
-using TicketSystem.Api.Entities;
+using TicketSystem.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddScoped<ITicketService, TicketService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -17,6 +18,7 @@ var connectionString =
 
 builder.Services.AddDbContext<TicketSystemDbContext>(options =>
     options.UseSqlite(connectionString));
+    
 
 var app = builder.Build();
 
