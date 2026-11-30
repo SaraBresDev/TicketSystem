@@ -65,7 +65,7 @@ public class TicketService : ITicketService
           Id = ticket.Id,
           Title = ticket.Title,
           Description = ticket.Description,
-          OpenedAt = ticket.OpenedAt,
+          OpenedAt = DateTime.SpecifyKind(ticket.OpenedAt, DateTimeKind.Utc),
           Status = ticket.Status,
           Priority = ticket.Priority
 
@@ -77,7 +77,7 @@ public class TicketService : ITicketService
         if (ticket == null)
         {
             return null;
-        } 
+        }
 
         ticket.Status = dto.Status;
         await _context.SaveChangesAsync();

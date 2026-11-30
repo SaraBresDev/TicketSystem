@@ -78,3 +78,10 @@ Accept: application/json
 ### Filter by both (expect empty list [])
 GET {{baseUrls}}/api/tickets?status=Closed&priority=Low
 Accept: application/json
+### Invalid status (expect 400)
+PATCH {{baseUrls}}/api/tickets/1/status
+Content-Type: application/json
+
+{
+  "status": 99
+}
