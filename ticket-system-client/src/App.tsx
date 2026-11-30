@@ -2,6 +2,7 @@ import "./App.css";
 import type { Ticket } from "./types/ticket";
 import { useState, useEffect } from "react";
 import { getTickets } from "./api/ticketsApi";
+import TicketForm from "./components/TicketForm";
 
 function App() {
   const [tickets, setTickets] = useState<Ticket[]>([]);
@@ -30,6 +31,10 @@ function App() {
     };
   }, []);
 
+  function handleTicketCreated(ticket: Ticket) {
+    setTickets((prev) => [...prev, ticket]);
+  }
+
   if (isLoading) {
     return <p>טוען קריאות שירות...</p>;
   }
@@ -39,6 +44,7 @@ function App() {
   return (
     <>
       <h1>מערכת קריאות שירות</h1>
+      <TicketForm onCreated={handleTicketCreated} />
       <ul>
         {tickets.map((ticket) => (
           <li key={ticket.id}>
